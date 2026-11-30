@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Header from "@/components/Header";
 import RoomCard from "@/components/RoomCard";
 import Button from "@/components/Button";
 import Footer from "@/components/Footer";
@@ -278,12 +277,6 @@ export default function SearchPage() {
 
   return (
     <div className="min-h-screen bg-[#f5f0e6] text-[#343a35]">
-
-      {/* =====================================
-          HEADER
-      ===================================== */}
-
-      <Header />
 
       {/* =====================================
           BREADCRUMBS

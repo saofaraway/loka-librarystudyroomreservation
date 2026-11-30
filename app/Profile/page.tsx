@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
 export default function ProfilePage() {
@@ -26,8 +25,6 @@ export default function ProfilePage() {
 
   return (
     <div className="min-h-screen bg-[#f5f0e6] text-[#343a35]">
-      <Header />
-
       {/* Breadcrumb */}
       <div className="border-b border-[#e5dfd3] bg-[#eee8dc]">
         <div className="mx-auto max-w-6xl px-6 py-2.5 text-xs text-[#7c776e]">
@@ -41,7 +38,7 @@ export default function ProfilePage() {
       <main className="mx-auto max-w-6xl px-6 py-9">
 
         <h1 className="text-3xl font-semibold tracking-tight text-[#29372f]">
-          User Profile
+          Profile
         </h1>
 
         {/* Top section */}

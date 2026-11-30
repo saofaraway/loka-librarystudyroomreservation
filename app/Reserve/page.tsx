@@ -4,7 +4,6 @@ import Link from "next/link";
 import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
 
-import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
 import {
@@ -226,12 +225,6 @@ function ReserveContent() {
 
   return (
     <div className="min-h-screen bg-[#f6f0e4] text-[#17352b]">
-      {/* HEADER */}
-
-      <Suspense fallback={null}>
-        <Header />
-      </Suspense>
-
       {/* BREADCRUMB */}
 
       <div className="border-b border-[#e5dfd3] bg-[#eee8dc]">

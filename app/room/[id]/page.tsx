@@ -1,5 +1,3 @@
-import { Suspense } from "react";
-import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import RoomDetailClient from "@/components/RoomDetailClient";
 
@@ -183,10 +181,6 @@ export default async function RoomDetailPage({
 
   return (
     <>
-      <Suspense fallback={null}>
-        <Header />
-      </Suspense>
-
       <RoomDetailClient room={room} />
 
       <Footer />
