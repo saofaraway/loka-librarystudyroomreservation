@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="wall" x2="0" y2="1">
+      <stop stop-color="#f8f2e7"/>
+      <stop offset="1" stop-color="#e9dcc7"/>
+    </linearGradient>
+    <linearGradient id="window" x2="0" y2="1">
+      <stop stop-color="#c7e0d1"/>
+      <stop offset="1" stop-color="#eff1d9"/>
+    </linearGradient>
+    <linearGradient id="floor" x2="0" y2="1">
+      <stop stop-color="#c9aa80"/>
+      <stop offset="1" stop-color="#a9845f"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#wall)"/>
+  <rect y="352" width="800" height="148" fill="url(#floor)"/>
+  <path d="M0 352h800" stroke="#b89973" stroke-width="8"/>
+  <rect x="58" y="58" width="226" height="224" rx="8" fill="#faf7ef" stroke="#8b9b84" stroke-width="10"/>
+  <rect x="72" y="72" width="198" height="196" fill="url(#window)"/>
+  <circle cx="119" cy="145" r="44" fill="#8eae88"/>
+  <circle cx="210" cy="161" r="58" fill="#6f9877"/>
+  <path d="M72 220q42-42 83 0t115-2v50H72z" fill="#a9bb8d"/>
+  <path d="M171 72v196M72 170h198" stroke="#f8f4e9" stroke-width="8"/>
+  <rect x="620" y="95" width="108" height="255" rx="7" fill="#806349"/>
+  <rect x="632" y="111" width="84" height="65" rx="4" fill="#caa878"/>
+  <rect x="632" y="191" width="84" height="65" rx="4" fill="#caa878"/>
+  <rect x="632" y="271" width="84" height="63" rx="4" fill="#caa878"/>
+  <path d="M642 159h20v-30h-20zm30 0h32v-22h-32zm-30 80h34v-34h-34zm43 0h29v-27h-29zm-42 80h26v-31h-26zm35 0h36v-24h-36z" fill="#f3e7d0"/>
+  <ellipse cx="432" cy="405" rx="195" ry="25" fill="#72573e" opacity=".18"/>
+  <path d="M292 285h300l-25 34H317z" fill="#b98555"/>
+  <path d="M317 319h13v88h-13zm245 0h13v88h-13z" fill="#805b3d"/>
+  <rect x="361" y="258" width="78" height="18" rx="5" fill="#d6b17c"/>
+  <rect x="367" y="244" width="58" height="12" rx="3" fill="#719078"/>
+  <path d="M285 331h52v10h-52zm275 0h52v10h-52z" fill="#8f6c4a"/>
+  <path d="M293 341h10v64h-10zm34 0h10v64h-10zm243 0h10v64h-10zm34 0h10v64h-10z" fill="#72543b"/>
+  <rect x="352" y="330" width="96" height="11" rx="4" fill="#6e8671"/>
+  <rect x="360" y="341" width="80" height="12" rx="4" fill="#7d9981"/>
+  <path d="M352 353h10v39h-10zm76 0h10v39h-10z" fill="#72543b"/>
+  <path d="M0 440h800" stroke="#d7c09e" stroke-width="3" opacity=".7"/>
+</svg>

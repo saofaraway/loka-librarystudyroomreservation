@@ -79,13 +79,13 @@ export default function HomePage() {
 
           <div className="pt-4">
             <div className="inline-flex rounded-full bg-[#e8dfce] px-3 py-1.5 text-xs font-medium text-[#4d554d]">
-              ◷ &nbsp; OPEN TODAY 9 AM – 9 PM
+              ◷ &nbsp; OPEN TODAY 7 AM – 6 PM
             </div>
 
             <h1 className="mt-5 max-w-2xl text-4xl font-semibold leading-tight tracking-tight text-[#26352d] sm:text-5xl">
-              A place to think,
+              Reserve a study
               <br />
-              reserved in{" "}
+              room in{" "}
               <span className="italic text-[#2f654f]">
                 a minute.
               </span>
@@ -105,7 +105,7 @@ export default function HomePage() {
               </Link>
 
               <Link
-                href="/reservation"
+                href="/reserve"
                 className="rounded-full border border-[#d8d0c3] bg-[#fffdf8] px-5 py-2.5 text-sm font-medium text-[#555c55] transition hover:bg-[#eee8dc]"
               >
                 ▣ &nbsp;Reserve a room

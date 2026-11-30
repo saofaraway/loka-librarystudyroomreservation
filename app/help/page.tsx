@@ -228,7 +228,7 @@ export default function HelpPage() {
         <section className="mt-8 flex flex-col gap-4 rounded-xl bg-[#2e654f] p-5 text-white sm:flex-row sm:items-center sm:justify-between">
 
           <p className="text-sm">
-            Still stuck? Ask the front desk on Floor 1 or email help@loka.library.
+            Still stuck? Ask the front desk on Floor 1 or email help@loka.library.id
           </p>
 
           <Link

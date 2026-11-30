@@ -184,72 +184,78 @@ export default function RoomDetailClient({
 
               <img
                 src={currentImage}
-                alt={`${room.name} photo ${selectedImage + 1}`}
+                alt={`${room.name} image ${selectedImage + 1}`}
                 className="h-[320px] w-full object-cover sm:h-[360px]"
               />
 
               {/* Previous */}
-              <button
-                type="button"
-                onClick={() =>
-                  setSelectedImage((current) =>
-                    current === 0
-                      ? room.images.length - 1
-                      : current - 1
-                  )
-                }
-                className="absolute left-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-[#fffdf8]/90 text-[#4e554f] shadow-sm transition hover:bg-white"
-                aria-label="Previous image"
-              >
-                ←
-              </button>
+              {room.images.length > 1 && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setSelectedImage((current) =>
+                      current === 0
+                        ? room.images.length - 1
+                        : current - 1
+                    )
+                  }
+                  className="absolute left-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-[#fffdf8]/90 text-[#4e554f] shadow-sm transition hover:bg-white"
+                  aria-label="Previous image"
+                >
+                  ←
+                </button>
+              )}
 
               {/* Next */}
-              <button
-                type="button"
-                onClick={() =>
-                  setSelectedImage((current) =>
-                    current === room.images.length - 1
-                      ? 0
-                      : current + 1
-                  )
-                }
-                className="absolute right-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-[#fffdf8]/90 text-[#4e554f] shadow-sm transition hover:bg-white"
-                aria-label="Next image"
-              >
-                →
-              </button>
+              {room.images.length > 1 && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setSelectedImage((current) =>
+                      current === room.images.length - 1
+                        ? 0
+                        : current + 1
+                    )
+                  }
+                  className="absolute right-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-[#fffdf8]/90 text-[#4e554f] shadow-sm transition hover:bg-white"
+                  aria-label="Next image"
+                >
+                  →
+                </button>
+              )}
 
               {/* Image counter */}
-              <div className="absolute bottom-3 right-3 rounded-full bg-[#26352d]/80 px-2.5 py-1 text-[10px] text-white">
-                {selectedImage + 1}/{room.images.length}
-              </div>
+              {room.images.length > 1 && (
+                <div className="absolute bottom-3 right-3 rounded-full bg-[#26352d]/80 px-2.5 py-1 text-[10px] text-white">
+                  {selectedImage + 1}/{room.images.length}
+                </div>
+              )}
 
             </div>
 
             {/* Thumbnails */}
-            <div className="mt-2 grid grid-cols-3 gap-2">
-
-              {room.images.map((image, index) => (
-                <button
-                  type="button"
-                  key={image}
-                  onClick={() => setSelectedImage(index)}
-                  className={`overflow-hidden rounded-xl border-2 transition ${
-                    selectedImage === index
-                      ? "border-[#2e654f]"
-                      : "border-transparent"
-                  }`}
-                >
-                  <img
-                    src={image}
-                    alt={`${room.name} thumbnail ${index + 1}`}
-                    className="h-20 w-full object-cover"
-                  />
-                </button>
-              ))}
-
-            </div>
+            {room.images.length > 1 && (
+              <div className="mt-2 grid grid-cols-3 gap-2">
+                {room.images.map((image, index) => (
+                  <button
+                    type="button"
+                    key={image}
+                    onClick={() => setSelectedImage(index)}
+                    className={`overflow-hidden rounded-xl border-2 transition ${
+                      selectedImage === index
+                        ? "border-[#2e654f]"
+                        : "border-transparent"
+                    }`}
+                  >
+                    <img
+                      src={image}
+                      alt={`${room.name} thumbnail ${index + 1}`}
+                      className="h-20 w-full object-cover"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
 
             {/* Basic information */}
             <div className="mt-3 grid grid-cols-3 gap-2">

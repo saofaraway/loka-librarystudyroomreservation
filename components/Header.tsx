@@ -43,17 +43,17 @@ export default function Header() {
         {/* Logo */}
         <Link
           href="/"
-          className="flex shrink-0 items-baseline gap-1.5"
+          className="flex shrink-0 items-center gap-2"
         >
           <span className="text-lg font-bold tracking-tight text-[#1f3d32]">
             LOKA
           </span>
 
-          <span className="hidden text-[10px] font-medium tracking-widest text-[#81796d] sm:inline">
-            LIBRARY STUDY ROOMS
+          <span className="hidden flex-col gap-0.5 text-[10px] font-medium leading-none tracking-widest text-[#81796d] sm:flex">
+            <span>LIBRARY STUDY ROOMS</span>
+            <span>RESERVATION SYSTEM</span>
           </span>
         </Link>
-
         {/* Navigation */}
         <nav className="hidden items-center gap-6 md:flex">
           {navItems.map((item) => {

@@ -12,8 +12,28 @@ import {
   timeSlots,
   type Room,
 } from "@/lib/rooms";
+import { addReservation } from "@/lib/reservations";
 
 type Step = 1 | 2 | 3 | 4;
+
+function getEndTime(startTime: string, duration: number): string {
+  const match = startTime.match(/^(\d{2}):(\d{2}) (AM|PM)$/);
+
+  if (!match) {
+    throw new Error(`Invalid time slot: ${startTime}`);
+  }
+
+  const hour = Number(match[1]);
+  const minute = Number(match[2]);
+  const startHour = (hour % 12) + (match[3] === "PM" ? 12 : 0);
+  const totalMinutes = startHour * 60 + minute + duration * 60;
+  const endHour = Math.floor(totalMinutes / 60) % 24;
+  const endMinute = totalMinutes % 60;
+  const period = endHour < 12 ? "AM" : "PM";
+  const displayHour = endHour % 12 || 12;
+
+  return `${String(displayHour).padStart(2, "0")}:${String(endMinute).padStart(2, "0")} ${period}`;
+}
 
 function ReserveContent() {
   const searchParams = useSearchParams();
@@ -31,6 +51,7 @@ function ReserveContent() {
   const roomData: Room = rooms[roomId] ?? rooms.a2;
 
   const [step, setStep] = useState<Step>(1);
+  const [reservationError, setReservationError] = useState<string | null>(null);
 
   const [people, setPeople] = useState(
     Math.min(2, roomData.capacity)
@@ -212,13 +233,37 @@ function ReserveContent() {
       return "-";
     }
 
-    if (selectedTimes.length === 1) {
-      return selectedTimes[0];
+    return `${selectedTimes[0]} – ${getEndTime(selectedTimes[0], duration)}`;
+  };
+
+  const confirmReservation = () => {
+    if (!selectedDateData || selectedTimes.length === 0) {
+      setReservationError("Select a date and available time before confirming.");
+      return;
     }
 
-    return `${selectedTimes[0]} – ${
-      selectedTimes[selectedTimes.length - 1]
-    }`;
+    try {
+      addReservation({
+        id: crypto.randomUUID(),
+        roomId: roomData.id,
+        roomName: roomData.name,
+        weekday: selectedDateData.day,
+        day: selectedDateData.date,
+        month: selectedDateData.month,
+        timeRange: getTimeRange(),
+        people,
+      });
+    } catch (error) {
+      if (!(error instanceof Error)) {
+        throw error;
+      }
+
+      setReservationError(`Could not save this reservation: ${error.message}`);
+      return;
+    }
+
+    setReservationError(null);
+    setStep(4);
   };
 
   const hasSelectedTime = selectedTimes.length > 0;
@@ -727,11 +772,17 @@ function ReserveContent() {
 
                 <button
                   type="button"
-                  onClick={nextStep}
+                  onClick={confirmReservation}
                   className="mt-5 w-full rounded-full bg-[#2c664e] py-2.5 text-sm font-medium text-white hover:bg-[#245740]"
                 >
                   Confirm reservation →
                 </button>
+
+                {reservationError && (
+                  <p className="mt-3 text-sm text-red-700" role="alert">
+                    {reservationError}
+                  </p>
+                )}
 
                 <button
                   type="button"
@@ -986,13 +1037,7 @@ function ReservationSummary({
       return "-";
     }
 
-    if (selectedTimes.length === 1) {
-      return selectedTimes[0];
-    }
-
-    return `${selectedTimes[0]} – ${
-      selectedTimes[selectedTimes.length - 1]
-    }`;
+    return `${selectedTimes[0]} – ${getEndTime(selectedTimes[0], duration)}`;
   };
 
   return (

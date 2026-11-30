@@ -1,42 +1,34 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Footer from "@/components/Footer";
-
-const reservations = [
-  {
-    day: "21",
-    month: "NOV",
-    room: "Room B1 · Studio",
-    time: "2:00 PM – 4:00 PM",
-    people: "5 people",
-  },
-  {
-    day: "23",
-    month: "NOV",
-    room: "Room C1 · Presentation Lab",
-    time: "10:00 AM – 11:00 AM",
-    people: "8 people",
-  },
-  {
-    day: "23",
-    month: "NOV",
-    room: "Room A2 · Quiet Pair",
-    time: "10:00 AM – 11:00 AM",
-    people: "2 people",
-  },
-];
+import { getReservations, type Reservation } from "@/lib/reservations";
 
 export default function ActivityPage() {
   const [activeTab, setActiveTab] =
     useState("reservations");
+  const [reservations, setReservations] =
+    useState<Reservation[] | null>(null);
+
+  useEffect(() => {
+    const refreshReservations = () => {
+      setReservations(getReservations());
+    };
+
+    refreshReservations();
+    window.addEventListener("storage", refreshReservations);
+
+    return () => {
+      window.removeEventListener("storage", refreshReservations);
+    };
+  }, []);
 
   const tabs = [
     {
       id: "reservations",
       label: "My Reservations",
-      count: 3,
+      count: reservations?.length ?? 0,
       icon: "▣",
     },
     {
@@ -111,10 +103,15 @@ export default function ActivityPage() {
         <section className="mt-5">
 
           {activeTab === "reservations" && (
-            <div className="space-y-3">
-              {reservations.map((reservation) => (
+            reservations === null ? (
+              <p className="text-sm text-[#817b70]" role="status">
+                Loading reservations...
+              </p>
+            ) : reservations.length > 0 ? (
+              <div className="space-y-3">
+                {reservations.map((reservation) => (
                 <div
-                  key={`${reservation.day}-${reservation.room}`}
+                  key={reservation.id}
                   className="flex flex-col gap-4 rounded-xl border border-[#e2dbce] bg-[#fffdf8] p-4 sm:flex-row sm:items-center"
                 >
 
@@ -125,34 +122,53 @@ export default function ActivityPage() {
                     </span>
 
                     <span className="text-[10px] text-[#716c63]">
-                      {reservation.month}
+                      {reservation.month.toUpperCase()}
                     </span>
                   </div>
 
                   {/* Details */}
                   <div className="flex-1">
                     <h2 className="text-sm font-semibold text-[#354039]">
-                      {reservation.room}
+                      {reservation.roomName}
                     </h2>
 
                     <p className="mt-1 text-xs text-[#817b70]">
-                      ◷ {reservation.time}
+                      {reservation.weekday}, {reservation.day} {reservation.month}
                       &nbsp; · &nbsp;
-                      ♙ {reservation.people}
+                      ◷ {reservation.timeRange}
+                      &nbsp; · &nbsp;
+                      ♙ {reservation.people}{" "}
+                      {reservation.people === 1 ? "person" : "people"}
                     </p>
                   </div>
 
                   {/* Button */}
                   <Link
-                    href="/reservation"
+                    href={`/room/${reservation.roomId}`}
                     className="rounded-full border border-[#ddd5c7] px-4 py-2 text-xs font-medium text-[#555c55] transition hover:bg-[#f0ebe2]"
                   >
-                    Details →
+                    Room details →
                   </Link>
 
                 </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            ) : (
+              <div className="rounded-xl border border-dashed border-[#d8d0c3] bg-[#fbf9f3] p-8 text-center">
+                <h2 className="text-lg font-semibold text-[#354039]">
+                  No reservations yet
+                </h2>
+                <p className="mt-2 text-sm text-[#817b70]">
+                  Confirm a room reservation and it will appear here.
+                </p>
+                <Link
+                  href="/search"
+                  className="mt-5 inline-block rounded-full bg-[#2e654f] px-5 py-2.5 text-xs font-medium text-white"
+                >
+                  Find a room
+                </Link>
+              </div>
+            )
           )}
 
           {activeTab === "history" && (

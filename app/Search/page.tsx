@@ -29,7 +29,7 @@ interface Room {
 const rooms: Room[] = [
   {
     id: "a2",
-    image: "/rooms/room-a2.jpg",
+    image: "/rooms/a2.svg",
     name: "Room A2 · Quiet Pair",
     type: "Small room",
     capacity: "2–3 people",
@@ -48,7 +48,7 @@ const rooms: Room[] = [
 
   {
     id: "b2",
-    image: "/rooms/room-b2.jpg",
+    image: "/rooms/b2.svg",
     name: "Room B2 · Garden View",
     type: "Group room",
     capacity: "3–5 people",
@@ -67,7 +67,7 @@ const rooms: Room[] = [
 
   {
     id: "c1",
-    image: "/rooms/room-c1.jpg",
+    image: "/rooms/c1.svg",
     name: "Room C1 · Presentation Lab",
     type: "Presentation room",
     capacity: "6–10 people",
@@ -86,7 +86,7 @@ const rooms: Room[] = [
 
   {
     id: "d1",
-    image: "/rooms/room-d1.jpg",
+    image: "/rooms/d1.svg",
     name: "Room D1 · Reading Nook",
     type: "Individual room",
     capacity: "1–2 people",
@@ -622,7 +622,7 @@ export default function SearchPage() {
           ===================================== */}
 
           {filteredRooms.length > 0 ? (
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 py-3">
                 {isLoading ? (
                     <>
                     <RoomSkeleton />

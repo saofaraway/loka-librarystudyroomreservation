@@ -1,26 +1,89 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Footer from "@/components/Footer";
+import {
+  defaultProfile,
+  getProfileSnapshot,
+  getServerProfileSnapshot,
+  parseProfile,
+  saveProfile,
+  subscribeToProfile,
+  type ProfileData,
+} from "@/lib/profile";
+
+type AccountDetails = Pick<
+  ProfileData,
+  "name" | "email" | "studentId" | "department"
+>;
+
+function getAccountDetails(profile: ProfileData): AccountDetails {
+  return {
+    name: profile.name,
+    email: profile.email,
+    studentId: profile.studentId,
+    department: profile.department,
+  };
+}
 
 export default function ProfilePage() {
-  const [atmosphere, setAtmosphere] = useState("Quiet");
-  const [groupSize, setGroupSize] = useState(2);
+  const storedProfile = useSyncExternalStore(
+    subscribeToProfile,
+    getProfileSnapshot,
+    getServerProfileSnapshot
+  );
+  const profile = useMemo(
+    () => storedProfile === null
+      ? defaultProfile
+      : parseProfile(storedProfile),
+    [storedProfile]
+  );
+  const [draftAccount, setDraftAccount] =
+    useState<AccountDetails>(() => getAccountDetails(defaultProfile));
+  const [isEditing, setIsEditing] = useState(false);
+  const [profileError, setProfileError] = useState<string | null>(null);
 
-  const [notifications, setNotifications] = useState({
-    reminder: true,
-    openings: true,
-    email: false,
-  });
+  function persistProfile(updatedProfile: ProfileData): boolean {
+    try {
+      saveProfile(updatedProfile);
+    } catch (error) {
+      if (!(error instanceof Error)) {
+        throw error;
+      }
+
+      setProfileError(`Could not save profile: ${error.message}`);
+      return false;
+    }
+
+    setProfileError(null);
+    return true;
+  }
+
+  function handleSaveProfile() {
+    if (persistProfile({ ...profile, ...draftAccount })) {
+      setIsEditing(false);
+    }
+  }
+
+  function handleCancelEdit() {
+    setDraftAccount(getAccountDetails(profile));
+    setIsEditing(false);
+  }
+
+  function updateProfile(updates: Partial<ProfileData>) {
+    persistProfile({ ...profile, ...updates });
+  }
 
   function toggleNotification(
-    key: keyof typeof notifications
+    key: keyof ProfileData["notifications"]
   ) {
-    setNotifications((current) => ({
-      ...current,
-      [key]: !current[key],
-    }));
+    updateProfile({
+      notifications: {
+        ...profile.notifications,
+        [key]: !profile.notifications[key],
+      },
+    });
   }
 
   return (
@@ -36,6 +99,14 @@ export default function ProfilePage() {
       </div>
 
       <main className="mx-auto max-w-6xl px-6 py-9">
+        {profileError && (
+          <p
+            className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+            role="alert"
+          >
+            {profileError}
+          </p>
+        )}
 
         <h1 className="text-3xl font-semibold tracking-tight text-[#29372f]">
           Profile
@@ -43,31 +114,26 @@ export default function ProfilePage() {
 
         {/* Top section */}
         <section className="mt-6 grid gap-4 lg:grid-cols-[0.9fr_1.1fr]">
-
           {/* User */}
           <div className="rounded-2xl border border-[#e2dbce] bg-[#fffdf8] p-5">
-
             <div className="flex items-center gap-3">
-
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#2e654f] text-base font-semibold text-white">
                 MP
               </div>
 
               <div>
                 <h2 className="text-base font-semibold text-[#354039]">
-                  Mina Park
+                  {profile.name}
                 </h2>
 
                 <p className="mt-0.5 text-xs text-[#817b70]">
                   Student
                 </p>
               </div>
-
             </div>
 
             {/* Statistics */}
             <div className="mt-5 grid grid-cols-2 gap-2">
-
               {[
                 ["6", "Bookings"],
                 ["2", "Completed"],
@@ -87,79 +153,195 @@ export default function ProfilePage() {
                   </p>
                 </div>
               ))}
-
             </div>
           </div>
 
           {/* Account details */}
           <div className="rounded-2xl border border-[#e2dbce] bg-[#fffdf8] p-5">
-
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-medium text-[#354039]">
                 Account details
               </h2>
 
-              <button
-                type="button"
-                className="rounded-full border border-[#ddd5c7] px-4 py-1.5 text-xs text-[#555c55] hover:bg-[#eee8dc]"
-              >
-                Edit
-              </button>
+              {!isEditing && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDraftAccount(getAccountDetails(profile));
+                    setIsEditing(true);
+                  }}
+                  className="rounded-full border border-[#ddd5c7] px-4 py-1.5 text-xs text-[#555c55] transition hover:bg-[#eee8dc]"
+                >
+                  Edit
+                </button>
+              )}
             </div>
 
-            <div className="mt-5 grid gap-5 sm:grid-cols-2">
+            {isEditing ? (
+              /* Edit form */
+              <div className="mt-5 space-y-4">
+                {/* Name */}
+                <div>
+                  <label
+                    htmlFor="profile-name"
+                    className="text-[10px] font-medium uppercase tracking-wider text-[#8a8378]"
+                  >
+                    Name
+                  </label>
 
-              <div>
-                <p className="text-[10px] font-medium uppercase tracking-wider text-[#8a8378]">
-                  Name
-                </p>
+                  <input
+                    id="profile-name"
+                    type="text"
+                    value={draftAccount.name}
+                    onChange={(e) =>
+                      setDraftAccount((current) => ({
+                        ...current,
+                        name: e.target.value,
+                      }))
+                    }
+                    className="mt-1.5 w-full rounded-xl border border-[#ddd5c7] bg-[#fffdf8] px-3 py-2.5 text-sm text-[#3e473f] outline-none transition focus:border-[#46715e] focus:ring-2 focus:ring-[#d9e6df]"
+                  />
+                </div>
 
-                <p className="mt-1.5 text-sm text-[#3e473f]">
-                  Mina Park
-                </p>
+                {/* Email */}
+                <div>
+                  <label
+                    htmlFor="profile-email"
+                    className="text-[10px] font-medium uppercase tracking-wider text-[#8a8378]"
+                  >
+                    Email
+                  </label>
+
+                  <input
+                    id="profile-email"
+                    type="email"
+                    value={draftAccount.email}
+                    onChange={(e) =>
+                      setDraftAccount((current) => ({
+                        ...current,
+                        email: e.target.value,
+                      }))
+                    }
+                    className="mt-1.5 w-full rounded-xl border border-[#ddd5c7] bg-[#fffdf8] px-3 py-2.5 text-sm text-[#3e473f] outline-none transition focus:border-[#46715e] focus:ring-2 focus:ring-[#d9e6df]"
+                  />
+                </div>
+
+                {/* Student ID */}
+                <div>
+                  <label
+                    htmlFor="profile-student-id"
+                    className="text-[10px] font-medium uppercase tracking-wider text-[#8a8378]"
+                  >
+                    Student ID
+                  </label>
+
+                  <input
+                    id="profile-student-id"
+                    type="text"
+                    value={draftAccount.studentId}
+                    onChange={(e) =>
+                      setDraftAccount((current) => ({
+                        ...current,
+                        studentId: e.target.value,
+                      }))
+                    }
+                    className="mt-1.5 w-full rounded-xl border border-[#ddd5c7] bg-[#fffdf8] px-3 py-2.5 text-sm text-[#3e473f] outline-none transition focus:border-[#46715e] focus:ring-2 focus:ring-[#d9e6df]"
+                  />
+                </div>
+
+                {/* Department */}
+                <div>
+                  <label
+                    htmlFor="profile-department"
+                    className="text-[10px] font-medium uppercase tracking-wider text-[#8a8378]"
+                  >
+                    Department
+                  </label>
+
+                  <input
+                    id="profile-department"
+                    type="text"
+                    value={draftAccount.department}
+                    onChange={(e) =>
+                      setDraftAccount((current) => ({
+                        ...current,
+                        department: e.target.value,
+                      }))
+                    }
+                    className="mt-1.5 w-full rounded-xl border border-[#ddd5c7] bg-[#fffdf8] px-3 py-2.5 text-sm text-[#3e473f] outline-none transition focus:border-[#46715e] focus:ring-2 focus:ring-[#d9e6df]"
+                  />
+                </div>
+
+                {/* Actions */}
+                <div className="flex justify-end gap-2 pt-2">
+                  <button
+                    type="button"
+                    onClick={handleCancelEdit}
+                    className="rounded-full border border-[#d8d0c3] px-4 py-2 text-xs font-medium text-[#555c55] transition hover:bg-[#eee8dc]"
+                  >
+                    Cancel
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleSaveProfile}
+                    className="rounded-full bg-[#2e654f] px-4 py-2 text-xs font-medium text-white transition hover:bg-[#24533f]"
+                  >
+                    Save Changes
+                  </button>
+                </div>
               </div>
+            ) : (
+              /* Normal account details */
+              <div className="mt-5 grid gap-5 sm:grid-cols-2">
+                <div>
+                  <p className="text-[10px] font-medium uppercase tracking-wider text-[#8a8378]">
+                    Name
+                  </p>
 
-              <div>
-                <p className="text-[10px] font-medium uppercase tracking-wider text-[#8a8378]">
-                  Email
-                </p>
+                  <p className="mt-1.5 text-sm text-[#3e473f]">
+                    {profile.name}
+                  </p>
+                </div>
 
-                <p className="mt-1.5 text-sm text-[#3e473f]">
-                  mina.park@university.edu
-                </p>
+                <div>
+                  <p className="text-[10px] font-medium uppercase tracking-wider text-[#8a8378]">
+                    Email
+                  </p>
+
+                  <p className="mt-1.5 text-sm text-[#3e473f]">
+                    {profile.email}
+                  </p>
+                </div>
+
+                <div>
+                  <p className="text-[10px] font-medium uppercase tracking-wider text-[#8a8378]">
+                    Student ID
+                  </p>
+
+                  <p className="mt-1.5 text-sm text-[#3e473f]">
+                    {profile.studentId}
+                  </p>
+                </div>
+
+                <div>
+                  <p className="text-[10px] font-medium uppercase tracking-wider text-[#8a8378]">
+                    Department
+                  </p>
+
+                  <p className="mt-1.5 text-sm text-[#3e473f]">
+                    {profile.department}
+                  </p>
+                </div>
               </div>
-
-              <div>
-                <p className="text-[10px] font-medium uppercase tracking-wider text-[#8a8378]">
-                  Student ID
-                </p>
-
-                <p className="mt-1.5 text-sm text-[#3e473f]">
-                  2024-118302
-                </p>
-              </div>
-
-              <div>
-                <p className="text-[10px] font-medium uppercase tracking-wider text-[#8a8378]">
-                  Department
-                </p>
-
-                <p className="mt-1.5 text-sm text-[#3e473f]">
-                  Architecture
-                </p>
-              </div>
-
-            </div>
+            )}
           </div>
-
         </section>
 
         {/* Preferences + notifications */}
         <section className="mt-5 grid gap-4 lg:grid-cols-2">
-
           {/* Booking preferences */}
           <div className="rounded-2xl border border-[#e2dbce] bg-[#fffdf8] p-5">
-
             <h2 className="text-lg font-medium text-[#354039]">
               Booking preferences
             </h2>
@@ -169,24 +351,24 @@ export default function ProfilePage() {
             </p>
 
             <div className="mt-2 flex flex-wrap gap-2">
-
-              {["Silent", "Quiet", "Collaborative"].map(
-                (item) => (
-                  <button
-                    key={item}
-                    type="button"
-                    onClick={() => setAtmosphere(item)}
-                    className={`rounded-full px-4 py-2 text-xs font-medium transition ${
-                      atmosphere === item
-                        ? "bg-[#263d32] text-white"
-                        : "bg-[#eae1d0] text-[#5d655d]"
-                    }`}
-                  >
-                    {item}
-                  </button>
-                )
-              )}
-
+              {[
+                "Silent",
+                "Quiet",
+                "Collaborative",
+              ].map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  onClick={() => updateProfile({ atmosphere: item })}
+                  className={`rounded-full px-4 py-2 text-xs font-medium transition ${
+                    profile.atmosphere === item
+                      ? "bg-[#263d32] text-white"
+                      : "bg-[#eae1d0] text-[#5d655d]"
+                  }`}
+                >
+                  {item}
+                </button>
+              ))}
             </div>
 
             <p className="mt-5 text-[10px] font-medium uppercase tracking-wider text-[#8a8378]">
@@ -194,13 +376,12 @@ export default function ProfilePage() {
             </p>
 
             <div className="mt-2 flex items-center gap-3">
-
               <button
                 type="button"
                 onClick={() =>
-                  setGroupSize((size) =>
-                    Math.max(1, size - 1)
-                  )
+                  updateProfile({
+                    groupSize: Math.max(1, profile.groupSize - 1),
+                  })
                 }
                 className="flex h-8 w-8 items-center justify-center rounded-full bg-[#eae1d0] text-sm"
               >
@@ -208,43 +389,49 @@ export default function ProfilePage() {
               </button>
 
               <span className="text-sm font-medium">
-                {groupSize}
+                {profile.groupSize}
               </span>
 
               <button
                 type="button"
                 onClick={() =>
-                  setGroupSize((size) =>
-                    Math.min(10, size + 1)
-                  )
+                  updateProfile({
+                    groupSize: Math.min(10, profile.groupSize + 1),
+                  })
                 }
                 className="flex h-8 w-8 items-center justify-center rounded-full bg-[#eae1d0] text-sm"
               >
                 +
               </button>
-
             </div>
           </div>
 
           {/* Notifications */}
           <div className="rounded-2xl border border-[#e2dbce] bg-[#fffdf8] p-5">
-
             <h2 className="text-lg font-medium text-[#354039]">
               Notifications
             </h2>
 
             <div className="mt-5 divide-y divide-[#eee8dc]">
-
               {[
-                ["reminder", "Reminder before my booking"],
-                ["openings", "Openings in favorite rooms"],
-                ["email", "Also send by email"],
+                [
+                  "reminder",
+                  "Reminder before my booking",
+                ],
+                [
+                  "openings",
+                  "Openings in favorite rooms",
+                ],
+                [
+                  "email",
+                  "Also send by email",
+                ],
               ].map(([key, label]) => {
                 const notificationKey =
-                  key as keyof typeof notifications;
+                  key as keyof ProfileData["notifications"];
 
                 const enabled =
-                  notifications[notificationKey];
+                  profile.notifications[notificationKey];
 
                 return (
                   <div
@@ -258,7 +445,9 @@ export default function ProfilePage() {
                     <button
                       type="button"
                       onClick={() =>
-                        toggleNotification(notificationKey)
+                        toggleNotification(
+                          notificationKey
+                        )
                       }
                       aria-label={`Toggle ${label}`}
                       className={`relative h-6 w-11 rounded-full transition ${
@@ -278,10 +467,8 @@ export default function ProfilePage() {
                   </div>
                 );
               })}
-
             </div>
           </div>
-
         </section>
 
         {/* Sign out */}
@@ -293,7 +480,6 @@ export default function ProfilePage() {
             ← &nbsp;Sign out
           </Link>
         </div>
-
       </main>
 
       <Footer />

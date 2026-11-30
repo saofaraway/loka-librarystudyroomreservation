@@ -13,11 +13,7 @@ const rooms = {
     description:
       "Bright, calm room for tutoring or reviewing notes with a partner.",
 
-    images: [
-      "/rooms/a2-1.jpg",
-      "/rooms/a2-2.jpg",
-      "/rooms/a2-3.jpg",
-    ],
+    images: ["/rooms/a2.svg"],
 
     roomType: "Small room",
     atmosphere: "Quiet",
@@ -51,20 +47,16 @@ const rooms = {
     ],
   },
 
-  b1: {
-    id: "b1",
-    name: "Room B1 · Studio",
+  b2: {
+    id: "b2",
+    name: "Room B2 · Studio",
     type: "Studio room",
     floor: "Floor 2",
 
     description:
       "Flexible studio room for group work, discussion, and collaborative activities.",
 
-    images: [
-      "/rooms/b1-1.jpg",
-      "/rooms/b1-2.jpg",
-      "/rooms/b1-3.jpg",
-    ],
+    images: ["/rooms/b2.svg"],
 
     roomType: "Studio room",
     atmosphere: "Collaborative",
@@ -107,11 +99,7 @@ const rooms = {
     description:
       "Spacious room for presentation practice, group projects, and collaborative work.",
 
-    images: [
-      "/rooms/c1-1.jpg",
-      "/rooms/c1-2.jpg",
-      "/rooms/c1-3.jpg",
-    ],
+    images: ["/rooms/c1.svg"],
 
     roomType: "Group room",
     atmosphere: "Collaborative",
@@ -149,7 +137,7 @@ const rooms = {
 export async function generateStaticParams() {
   return [
     { id: "a2" },
-    { id: "b1" },
+    { id: "b2" },
     { id: "c1" },
   ];
 }

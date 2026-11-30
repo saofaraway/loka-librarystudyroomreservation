@@ -40,7 +40,7 @@ export const rooms: Record<string, Room> = {
     type: "Small room",
     floor: "Floor 1",
     capacity: 3,
-    image: "/rooms/a2-1.jpg",
+    image: "/rooms/a2.svg",
     atmosphere: "Quiet",
     features: [
       "Wi-Fi",
@@ -116,7 +116,7 @@ export const rooms: Record<string, Room> = {
     type: "Small room",
     floor: "Floor 1",
     capacity: 4,
-    image: "/rooms/b2-1.jpg",
+    image: "/rooms/b2.svg",
     atmosphere: "Relaxed",
     features: [
       "Wi-Fi",
@@ -189,7 +189,7 @@ export const rooms: Record<string, Room> = {
     type: "Large room",
     floor: "Floor 2",
     capacity: 8,
-    image: "/rooms/c1-1.jpg",
+    image: "/rooms/c1.svg",
     atmosphere: "Collaborative",
     features: [
       "Wi-Fi",
