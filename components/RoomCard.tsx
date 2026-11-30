@@ -31,6 +31,7 @@ export default function RoomCard({
           src={image}
           alt={name}
           fill
+          sizes="(min-width: 1280px) 18rem, (min-width: 1024px) calc((100vw - 7.75rem) / 4), (min-width: 768px) calc((100vw - 5.5rem) / 3), (min-width: 640px) calc((100vw - 4.25rem) / 2), calc(100vw - 2rem)"
           className="object-cover transition duration-300 hover:scale-105"
         />
 
@@ -80,9 +81,9 @@ export default function RoomCard({
 
           <Link
             href={detailLink}
-            className="rounded-full border border-[#ddd5c7] px-3 py-1.5 text-[10px] font-medium text-[#4e554f] transition hover:bg-[#f1ece2]"
+            className="rounded-full border border-[#ddd5c7] px-4 py-2 text-xs font-medium text-[#555c55] transition hover:bg-[#f0ebe2]"
           >
-            Room details&nbsp; →
+            Room details →
           </Link>
 
         </div>

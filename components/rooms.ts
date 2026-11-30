@@ -17,7 +17,7 @@ export const rooms = [
     atmosphere: "Collaborative",
     floor: "Floor 2",
     available: true,
-    description: "A light-filled space with a garden view, ideal for group projects.",
+    description: "A light-filled room with a garden view, ideal for group projects.",
   },
   {
     slug: "room-c1",

@@ -1,10 +1,11 @@
-import Link from "next/link";
-
 export default function Footer() {
   return (
-    <footer className="site-footer">
-      <span>LOKA · Library Study Rooms · Prototype</span>
-      <Link href="/information">Need a hand? Visit Information & Help</Link>
+    <footer className="mt-12 border-t border-[#ddd5c7] bg-[#f8f4ea]">
+      <div className="mx-auto max-w-6xl px-6 py-6 text-center">
+        <p className="text-xs text-[#817b70]">
+          LOKA · Library Study Rooms · Prototype
+        </p>
+      </div>
     </footer>
   );
 }

@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Header from "@/components/Header";
 import RoomCard from "@/components/RoomCard";
 import Button from "@/components/Button";
+import Footer from "@/components/Footer";
 
 interface Room {
   id: string;
@@ -288,24 +289,12 @@ export default function SearchPage() {
           BREADCRUMBS
       ===================================== */}
 
-      <div className="mx-auto max-w-6xl px-6 py-2.5 text-xs text-[#7c776e]">
-        <div className="mx-auto max-w-5xl px-6 py-2.5 text-xs text-[#7c776e]">
-
-          <div className="flex items-center gap-2">
-            <span>⌂</span>
-            <span>Home</span>
-
-            <span>›</span>
-
-            <span className="font-medium text-[#4f554f]">
-              Find a Space
-            </span>
-
-            <span>›</span>
-
-            <span>Search results</span>
-          </div>
-
+      <div className="border-b border-[#e5dfd3] bg-[#eee8dc]">
+        <div className="mx-auto max-w-6xl px-6 py-2.5 text-xs text-[#7c776e]">
+          ⌂ &nbsp; Home &nbsp;›&nbsp; Find a Room &nbsp;›&nbsp;
+          <span className="text-[#4d554d]">
+            Results
+          </span>
         </div>
       </div>
 
@@ -313,16 +302,16 @@ export default function SearchPage() {
           MAIN CONTENT
       ===================================== */}
 
-      <main className="mx-auto max-w-5xl px-6 py-8">
+      <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-10">
 
         {/* =====================================
             TITLE
         ===================================== */}
 
         <div>
-          <h1 className="font-serif text-3xl text-[#26332c]">
-            Find a Space
-          </h1>
+          <h1 className="text-3xl font-semibold tracking-tight text-[#29372f]">
+            Find a Room
+            </h1>
         </div>
 
         {/* =====================================
@@ -342,7 +331,7 @@ export default function SearchPage() {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search study spaces by name, type or atmosphere"
+            placeholder="Search study rooms by name, type or atmosphere"
             className="w-full rounded-full border border-[#ded8cd] bg-[#fffdf8] py-3 pl-10 pr-4 text-sm text-[#454a46] outline-none transition focus:border-[#46715e] focus:ring-2 focus:ring-[#d9e6df]"
             />
 
@@ -552,8 +541,8 @@ export default function SearchPage() {
           <div className="mb-3 flex items-center gap-2">
             <span className="text-[#c16b43]">✧</span>
 
-            <h2 className="font-serif text-lg text-[#26332c]">
-              Room recommendations
+            <h2 className="text-lg font-semibold text-[#354039]">
+            Room recommendations
             </h2>
           </div>
 
@@ -571,7 +560,7 @@ export default function SearchPage() {
                 {room.recommendation}
                 </p>
 
-                <h3 className="mt-2 font-serif text-lg">
+                <h3 className="mt-2 text-lg font-semibold">
                 {room.name}
                 </h3>
 
@@ -600,12 +589,12 @@ export default function SearchPage() {
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 
             <div>
-              <h2 className="font-serif text-lg text-[#26332c]">
+              <h2 className="text-lg font-semibold text-[#354039]">
                 Search results
-                <span className="ml-1 text-xs text-[#8a8378]">
-                  ({filteredRooms.length})
+                <span className="ml-1 text-xs font-normal text-[#8a8378]">
+                    ({filteredRooms.length})
                 </span>
-              </h2>
+                </h2>
             </div>
 
             {/* View switch */}
@@ -615,7 +604,7 @@ export default function SearchPage() {
                 type="button"
                 className="rounded-full bg-[#263d32] px-3 py-1.5 text-white"
               >
-                ☷&nbsp; List of spaces
+                ☷&nbsp; List of rooms
               </button>
 
               <button
@@ -634,7 +623,7 @@ export default function SearchPage() {
           ===================================== */}
 
           {filteredRooms.length > 0 ? (
-            <div className="mt-4 grid gap-4 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
 
               {filteredRooms.map((room) => (
                 <RoomCard
@@ -654,9 +643,9 @@ export default function SearchPage() {
           ) : (
             <div className="mt-4 rounded-xl border border-dashed border-[#d8d0c3] bg-[#fbf9f3] p-10 text-center">
 
-              <p className="font-serif text-lg text-[#4a514b]">
+              <p className="text-lg font-semibold text-[#354039]">
                 No rooms found
-              </p>
+                </p>
 
               <p className="mt-1 text-xs text-[#817b70]">
                 Try changing your filters or search keywords.
@@ -676,6 +665,7 @@ export default function SearchPage() {
         </section>
 
       </main>
+      <Footer />
     </div>
   );
 }
