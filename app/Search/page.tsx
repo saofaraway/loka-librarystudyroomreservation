@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import RoomCard from "@/components/RoomCard";
 import Button from "@/components/Button";
 import Footer from "@/components/Footer";
+import SearchBar from "@/components/SearchBar";
 
 interface Room {
   id: string;
@@ -320,13 +321,7 @@ export default function SearchPage() {
               ⌕
             </span>
 
-            <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search study rooms by name, type or atmosphere"
-            className="w-full rounded-full border border-[#ded8cd] bg-[#fffdf8] py-3 pl-10 pr-4 text-sm text-[#454a46] outline-none transition focus:border-[#46715e] focus:ring-2 focus:ring-[#d9e6df]"
-            />
+            <SearchBar onSearchChange={setSearchQuery} />
 
           </div>
 
