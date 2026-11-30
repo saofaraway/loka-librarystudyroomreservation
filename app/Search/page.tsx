@@ -1,10 +1,11 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import RoomCard from "@/components/RoomCard";
 import Button from "@/components/Button";
 import Footer from "@/components/Footer";
 import SearchBar from "@/components/SearchBar";
+import RoomSkeleton from "@/components/RoomSkeleton";
 
 interface Room {
   id: string;
@@ -108,6 +109,8 @@ export default function SearchPage() {
      FILTER STATES
   ========================= */
 
+  const [isLoading, setIsLoading] = useState(true);
+
   const [searchQuery, setSearchQuery] = useState("");
 
   const [activity, setActivity] = useState("All");
@@ -125,6 +128,14 @@ export default function SearchPage() {
   /* =========================
      FILTER OPTIONS
   ========================= */
+
+  useEffect(() => {
+  const timer = setTimeout(() => {
+    setIsLoading(false);
+  }, 600);
+
+  return () => clearTimeout(timer);
+}, []);
 
   const activities = [
     "All",
@@ -612,22 +623,29 @@ export default function SearchPage() {
 
           {filteredRooms.length > 0 ? (
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-
-              {filteredRooms.map((room) => (
-                <RoomCard
-                  key={room.id}
-                  image={room.image}
-                  name={room.name}
-                  type={room.type}
-                  capacity={room.capacity}
-                  isAvailable={room.isAvailable}
-                  detailLink={room.detailLink}
-                  openSlots={room.openSlots}
-                  floor={room.floor}
-                />
-              ))}
-
-            </div>
+                {isLoading ? (
+                    <>
+                    <RoomSkeleton />
+                    <RoomSkeleton />
+                    <RoomSkeleton />
+                    <RoomSkeleton />
+                    </>
+                ) : (
+                    filteredRooms.map((room) => (
+                    <RoomCard
+                        key={room.id}
+                        image={room.image}
+                        name={room.name}
+                        type={room.type}
+                        capacity={room.capacity}
+                        isAvailable={room.isAvailable}
+                        detailLink={room.detailLink}
+                        openSlots={room.openSlots}
+                        floor={room.floor}
+                    />
+                    ))
+                )}
+                </div>
           ) : (
             <div className="mt-4 rounded-xl border border-dashed border-[#d8d0c3] bg-[#fbf9f3] p-10 text-center">
 
