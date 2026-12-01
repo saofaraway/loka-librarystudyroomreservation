@@ -37,7 +37,7 @@ export default function Header() {
   ];
 
   return (
-    <header className="border-b border-[#ddd5c7] bg-[#f8f4ea]">
+    <header className="sticky top-0 z-50 border-b border-[#ddd5c7] bg-[#f8f4ea]">
       <div className="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-6 px-6">
 
         {/* Logo */}

@@ -14,11 +14,16 @@ export default function SearchBar({
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement>
   ) => {
-    const normalizedQuery = e.target.value
+    const inputValue = e.target.value;
+
+    // Tetap tampilkan input asli pengguna
+    setSearchTerm(inputValue);
+
+    // Normalisasi hanya untuk proses pencarian
+    const normalizedQuery = inputValue
       .trim()
       .toLowerCase();
 
-    setSearchTerm(normalizedQuery);
     onSearchChange(normalizedQuery);
   };
 
